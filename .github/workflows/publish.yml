@@ -14,7 +14,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Descargar el codigo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Preparar Node
         uses: actions/setup-node@v4
@@ -42,7 +42,7 @@ jobs:
       packages: write
     steps:
       - name: Descargar el codigo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Nombre de imagen
         id: image
@@ -71,7 +71,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Descargar el codigo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Preparar Node
         uses: actions/setup-node@v4
