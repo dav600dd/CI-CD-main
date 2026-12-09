@@ -35,3 +35,32 @@ jobs:
 
       - name: Pruebas unitarias
         run: npm run test:unit
+
+  integration:
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Descargar el codigo
+        uses: actions/checkout@v4
+
+      - name: Preparar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      # Testcontainers levanta un PostgreSQL temporal para las pruebas reales
+      - name: Pruebas con PostgreSQL real y cobertura
+        run: npm run coverage
+
+      # if: always() guarda el informe aunque las pruebas fallen
+      - name: Guardar informe de cobertura
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage/
